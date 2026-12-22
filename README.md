@@ -8,11 +8,22 @@ Aperte uma tecla, a tela congela, você escolhe a área, desenha em cima e copia
 
 ## Instalar
 
-Baixe o arquivo `.deb` na página de [versões](https://github.com/BonoraAI/BonoraShot/releases) e, na pasta em que ele ficou:
+**Ubuntu 26.04 ou 26.10**, pelo Launchpad:
 
 ```bash
-sudo apt install ./bonorashot_1.0.0-1_all.deb
+sudo add-apt-repository ppa:arthurbonora/bonorashot
+sudo apt install bonorashot
 ```
+
+**Debian 13 ou outra distribuição que usa `.deb`**, pelo repositório do projeto:
+
+```bash
+sudo wget -O /etc/apt/sources.list.d/bonorashot.sources https://bonoraai.github.io/BonoraShot/bonorashot.sources
+sudo apt update
+sudo apt install bonorashot
+```
+
+Use só uma das duas formas. Nas duas, as versões novas chegam com as atualizações do sistema. Também dá para baixar o arquivo `.deb` na página de [versões](https://github.com/BonoraAI/BonoraShot/releases).
 
 Precisa do GNOME com Wayland e do `xdg-desktop-portal` 1.20 ou mais novo, que existe a partir do Debian 13 e do Ubuntu 25.04. Testado no Ubuntu 26.04 com GNOME 50. Outros ambientes, como KDE e Cinnamon, não foram testados.
 
@@ -71,7 +82,7 @@ BonoraShot is a screenshot tool for GNOME on Wayland: freeze the screen, pick an
 
 ![Annotated capture](imagens/captura.png)
 
-- **Install:** download the `.deb` from [releases](https://github.com/BonoraAI/BonoraShot/releases) and run `sudo apt install ./bonorashot_1.0.0-1_all.deb`. It needs `xdg-desktop-portal` 1.20 or newer (Debian 13, Ubuntu 25.04 or later). Tested on Ubuntu 26.04 with GNOME 50.
+- **Install:** on Ubuntu, `sudo add-apt-repository ppa:arthurbonora/bonorashot && sudo apt install bonorashot`. On Debian 13, use the [project repository](https://bonoraai.github.io/BonoraShot/). A `.deb` is also in [releases](https://github.com/BonoraAI/BonoraShot/releases). It needs `xdg-desktop-portal` 1.20 or newer (Debian 13, Ubuntu 25.04 or later). Tested on Ubuntu 26.04 with GNOME 50.
 - **Print key:** installing does not change your shortcuts. Turn it on in Preferences or run `bonorashot gnome on`. Run `bonorashot gnome off` before removing the package.
 - **Privacy:** nothing leaves your computer unless you ask. Images uploaded to prnt.sc become **public**. The search button sends the selected area to **Google**.
 - **Not affiliated** with Lightshot, prnt.sc or Skillbrains. Written from scratch, with none of their code or artwork.

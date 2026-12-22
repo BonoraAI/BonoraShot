@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BonoraShot: captura de tela para Linux</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1.2rem;color:#222;background:#fff}
+h1{margin-bottom:.2rem}a{color:#b84700}
+pre{background:#1e1e1e;color:#eee;padding:1rem;border-radius:.5rem;overflow-x:auto;font-size:.85rem}
+@media(prefers-color-scheme:dark){body{color:#eee;background:#181818}a{color:#ff9a4d}pre{background:#000}}
+</style>
+<h1>BonoraShot</h1>
+<p>Selecione uma área da tela, anote por cima, copie ou salve. Programa livre para o GNOME.</p>
+<h2>Instalar no Ubuntu e no Debian</h2>
+<p>Abra o Terminal e cole. As atualizações chegam junto com as do sistema.</p>
+<pre>sudo wget -O /etc/apt/sources.list.d/bonorashot.sources https://bonoraai.github.io/BonoraShot/bonorashot.sources
+sudo apt update
+sudo apt install bonorashot</pre>
+<p>Se preferir, baixe só o arquivo .deb na <a href="https://github.com/BonoraAI/BonoraShot/releases/latest">página de versões</a>.</p>
+<h2>Remover</h2>
+<p>O primeiro comando devolve a tecla Print à captura do GNOME.</p>
+<pre>bonorashot gnome desligar
+sudo apt remove bonorashot
+sudo rm /etc/apt/sources.list.d/bonorashot.sources</pre>
+<p><a href="https://github.com/BonoraAI/BonoraShot">Código, ajuda e requisitos</a> · Licença GPL-3.0 ou posterior</p>
+</html>

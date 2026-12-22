@@ -1,0 +1,68 @@
+name: Repositório APT
+# Remonta o repositório com os .deb de todas as versões publicadas e o coloca no ar.
+on:
+  workflow_call:
+    secrets:
+      APT_CHAVE_GPG:
+        required: true
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apt
+  cancel-in-progress: false
+
+jobs:
+  assinar:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 15
+    steps:
+      - name: Ferramentas
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates gh gpg gpg-agent apt-utils appstream appstream-compose
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Baixar as versões publicadas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir debs
+          for v in $(gh release list -R "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 100 --json tagName --jq '.[].tagName'); do
+            gh release download "$v" -R "$GITHUB_REPOSITORY" --pattern 'bonorashot_*_all.deb' --dir debs
+          done
+          ls debs/*.deb
+      - name: Montar e assinar
+        env:
+          APT_CHAVE_GPG: ${{ secrets.APT_CHAVE_GPG }}
+        run: |
+          export GNUPGHOME="$(mktemp -d)"
+          printf '%s' "$APT_CHAVE_GPG" | gpg --batch --quiet --import
+          unset APT_CHAVE_GPG
+          bash publicacao/montar-apt.sh debs site "$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/{print $10; exit}')"
+          gpgconf --kill all; rm -rf "$GNUPGHOME"
+      - name: Testar como um computador comum faria
+        run: |
+          sed "s#^URIs: .*#URIs: file://$PWD/site#" site/bonorashot.sources > /etc/apt/sources.list.d/bonorashot.sources
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends bonorashot
+          apt-cache policy bonorashot
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  no-ar:
+    needs: assinar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - id: pagina
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

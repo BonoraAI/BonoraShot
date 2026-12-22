@@ -1,0 +1,100 @@
+name: Pacote
+# Todo envio gera e testa o .deb. Uma etiqueta vX.Y.Z também publica a versão e o repositório APT.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: pacote-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 20
+    steps:
+      - name: Ferramentas
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates build-essential devscripts equivs debhelper lintian
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: A etiqueta combina com a versão do pacote
+        if: github.ref_type == 'tag'
+        run: |
+          v="$(dpkg-parsechangelog -S Version)"
+          [ "v${v%-*}" = "$GITHUB_REF_NAME" ] || { echo "Etiqueta $GITHUB_REF_NAME, pacote $v"; exit 1; }
+      - name: Gerar o .deb
+        run: |
+          mk-build-deps -i -r -t 'apt-get -y --no-install-recommends' debian/control
+          rm -f ./*build-deps*
+          dpkg-buildpackage -us -uc -b
+          mkdir -p saida && mv ../bonorashot_*_all.deb saida/
+          (cd saida && sha256sum ./*.deb > SHA256SUMS)
+      - name: Conferir as regras do Debian
+        run: lintian --info --display-info --fail-on error --allow-root saida/*.deb
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deb
+          path: saida/
+          if-no-files-found: error
+
+  instalar:
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: ['ubuntu:26.04', 'ubuntu:26.10', 'debian:13', 'debian:testing']
+    container: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: deb
+          path: deb
+      - name: Instalar, conferir e remover
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends ./deb/bonorashot_*_all.deb appstream desktop-file-utils
+          (cd deb && sha256sum -c SHA256SUMS)
+          desktop-file-validate /usr/share/applications/br.com.bonora.BonoraShot.desktop
+          appstreamcli validate --no-net /usr/share/metainfo/br.com.bonora.BonoraShot.metainfo.xml
+          apt-get purge -y bonorashot
+          test ! -e /usr/share/bonorashot
+
+  publicar:
+    if: github.ref_type == 'tag'
+    needs: [montar, instalar]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: deb
+          path: deb
+      - name: Página da versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --verify-tag --title "BonoraShot ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" deb/* --clobber
+
+  apt:
+    needs: publicar
+    uses: ./.github/workflows/apt.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    secrets:
+      APT_CHAVE_GPG: ${{ secrets.APT_CHAVE_GPG }}

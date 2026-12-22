@@ -1,7 +1,7 @@
 Source: bonorashot
 Section: utils
 Priority: optional
-Maintainer: BonoraAI <bonoraai@users.noreply.github.com>
+Maintainer: Arthur Bonora <arthur@bonora.com.br>
 Build-Depends: debhelper-compat (= 13)
 Build-Depends-Indep: appstream <!nocheck>,
  desktop-file-utils <!nocheck>,
