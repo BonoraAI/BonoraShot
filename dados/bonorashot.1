@@ -1,0 +1,27 @@
+.TH BONORASHOT 1 2026-12-22 "BonoraShot 1.0.0" "User Commands"
+.SH NAME
+bonorashot \- select, annotate and share screenshots
+.SH SYNOPSIS
+.B bonorashot
+[\fBcapture\fR|\fBpreferences\fR|\fBgnome on\fR|\fBgnome off\fR|\fB\-\-version\fR]
+.SH DESCRIPTION
+Freezes the screen so an area can be selected, annotated, copied, saved or printed.
+.SH COMMANDS
+.TP
+.BR capture ", " capturar
+Start a capture. This is the default.
+.TP
+.BR preferences ", " preferencias
+Open the preferences window.
+.TP
+.BR "gnome on" ", " "gnome ligar"
+Use the Print key for BonoraShot, move the GNOME screenshot tool to Super+Print and
+enable the BonoraShot extension for the current user.
+.TP
+.BR "gnome off" ", " "gnome desligar"
+Restore the previous shortcut and disable the extension. Run it before removing the package.
+.SH FILES
+.I ~/.config/bonorashot/
+.RS
+User preferences.
+.RE

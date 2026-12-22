@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=BonoraShot
+GenericName=Screenshot
+GenericName[pt_BR]=Captura de tela
+Comment=Select an area of the screen, annotate, copy or save it
+Comment[pt_BR]=Selecione uma área da tela, anote, copie ou salve
+Exec=bonorashot
+DBusActivatable=true
+Icon=br.com.bonora.BonoraShot
+Terminal=false
+Categories=Utility;
+Keywords=screenshot;print;capture;snip;annotate;
+Keywords[pt_BR]=captura;print;screenshot;tela;recorte;anotar;
+Actions=preferencias;
+
+[Desktop Action preferencias]
+Name=Preferences
+Name[pt_BR]=Preferências
+Exec=bonorashot preferencias

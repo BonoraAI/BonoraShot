@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>br.com.bonora.BonoraShot</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>BonoraShot</name>
+  <summary>Select, annotate and share screenshots</summary>
+  <summary xml:lang="pt_BR">Selecione, anote e compartilhe capturas de tela</summary>
+  <description>
+    <p>BonoraShot freezes the screen so you can pick an area, draw on it and copy, save or print the result.</p>
+    <p xml:lang="pt_BR">O BonoraShot congela a tela para você escolher uma área, desenhar nela e copiar, salvar ou imprimir o resultado.</p>
+    <ul>
+      <li>Pencil, line, arrow, rectangle, highlighter and text</li>
+      <li xml:lang="pt_BR">Lápis, linha, seta, retângulo, marca-texto e texto</li>
+      <li>Keyboard shortcuts for every common action</li>
+      <li xml:lang="pt_BR">Atalhos de teclado para as ações mais usadas</li>
+      <li>Works with several monitors and scaled displays</li>
+      <li xml:lang="pt_BR">Funciona com vários monitores e telas ampliadas</li>
+    </ul>
+    <p>Nothing leaves your computer unless you ask. The prnt.sc button prepares an image for upload, and images sent there become public. The search button sends the selected image to Google.</p>
+    <p xml:lang="pt_BR">Nada sai do computador sem você pedir. O botão do prnt.sc prepara o envio da imagem, e o que é enviado para lá fica público. O botão de busca envia a imagem escolhida ao Google.</p>
+    <p>Designed for GNOME on Wayland.</p>
+    <p xml:lang="pt_BR">Feito para o GNOME com Wayland.</p>
+  </description>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <launchable type="desktop-id">br.com.bonora.BonoraShot.desktop</launchable>
+  <icon type="stock">br.com.bonora.BonoraShot</icon>
+  <developer id="br.com.bonora">
+    <name>Bonora</name>
+  </developer>
+  <url type="homepage">https://github.com/BonoraAI/BonoraShot</url>
+  <url type="bugtracker">https://github.com/BonoraAI/BonoraShot/issues</url>
+  <url type="vcs-browser">https://github.com/BonoraAI/BonoraShot</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Annotating the selected area</caption>
+      <caption xml:lang="pt_BR">Anotações na área escolhida</caption>
+      <image type="source" width="1920" height="1080">https://raw.githubusercontent.com/BonoraAI/BonoraShot/main/imagens/captura.png</image>
+      <image type="source" width="1920" height="1080" xml:lang="pt_BR">https://raw.githubusercontent.com/BonoraAI/BonoraShot/main/imagens/captura-pt.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Preferences</caption>
+      <caption xml:lang="pt_BR">Preferências</caption>
+      <image type="source" width="1920" height="1080">https://raw.githubusercontent.com/BonoraAI/BonoraShot/main/imagens/preferencias.png</image>
+      <image type="source" width="1920" height="1080" xml:lang="pt_BR">https://raw.githubusercontent.com/BonoraAI/BonoraShot/main/imagens/preferencias-pt.png</image>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>bonorashot</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-22">
+      <description>
+        <p>First public release.</p>
+        <p xml:lang="pt_BR">Primeira versão pública.</p>
+      </description>
+    </release>
+  </releases>
+</component>

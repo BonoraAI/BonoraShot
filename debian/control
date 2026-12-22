@@ -1,0 +1,41 @@
+Source: bonorashot
+Section: utils
+Priority: optional
+Maintainer: BonoraAI <bonoraai@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Build-Depends-Indep: appstream <!nocheck>,
+ desktop-file-utils <!nocheck>,
+ gir1.2-gdkpixbuf-2.0 <!nocheck>,
+ gir1.2-gtk-4.0 <!nocheck>,
+ gir1.2-soup-3.0 <!nocheck>,
+ gjs <!nocheck>
+Standards-Version: 4.7.4
+Homepage: https://github.com/BonoraAI/BonoraShot
+Vcs-Git: https://github.com/BonoraAI/BonoraShot.git
+Vcs-Browser: https://github.com/BonoraAI/BonoraShot
+Rules-Requires-Root: no
+
+Package: bonorashot
+Architecture: all
+Depends: adwaita-icon-theme,
+ gir1.2-adw-1 (>= 1.4),
+ gir1.2-gdkpixbuf-2.0,
+ gir1.2-gtk-4.0 (>= 4.12),
+ gir1.2-pango-1.0,
+ gir1.2-soup-3.0,
+ gjs (>= 1.80),
+ libglib2.0-bin,
+ xdg-desktop-portal (>= 1.20),
+ xdg-desktop-portal-gnome,
+ ${misc:Depends}
+Recommends: gnome-shell
+Description: select, annotate and share screenshots
+ BonoraShot freezes the screen so an area can be selected and annotated with a
+ pencil, lines, arrows, rectangles, a highlighter and text. The result can be
+ copied, saved, printed or opened in another program.
+ .
+ It is made for GNOME on Wayland and asks for permission through the desktop
+ portal. The Print key is only changed when the user turns that option on.
+ .
+ Images are only sent to other services on request: an image uploaded to
+ prnt.sc becomes public, and the search button sends the selection to Google.

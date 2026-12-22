@@ -1,0 +1,12 @@
+#!/bin/sh
+# BonoraShot. SPDX-License-Identifier: GPL-3.0-or-later
+ID=br.com.bonora.BonoraShot
+case "${1:-capturar}" in
+  capturar|capture) exec gapplication action "$ID" capturar ;;
+  preferencias|preferences) exec gapplication action "$ID" preferencias ;;
+  gnome) shift; exec gjs -m @PREFIX@/share/bonorashot/integrar.js "$@" ;;
+  --version) echo "BonoraShot @VERSAO@" ;;
+  *) echo "bonorashot [capturar|preferencias|gnome ligar|gnome desligar|--version]"
+     echo "bonorashot [capture|preferences|gnome on|gnome off|--version]"
+     case "$1" in -h|--help) ;; *) exit 2 ;; esac ;;
+esac

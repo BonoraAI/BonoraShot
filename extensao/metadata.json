@@ -1,0 +1,8 @@
+{
+  "uuid": "bonorashot@bonoraai.github.io",
+  "name": "BonoraShot",
+  "description": "Opens and closes the BonoraShot capture screen without animation and already focused.",
+  "shell-version": ["50"],
+  "url": "https://github.com/BonoraAI/BonoraShot",
+  "version-name": "1.0.0"
+}

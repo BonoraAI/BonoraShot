@@ -1,0 +1,24 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: BonoraShot
+Source: https://github.com/BonoraAI/BonoraShot
+
+Files: *
+Copyright: 2026 BonoraAI
+License: GPL-3+
+
+Files: dados/br.com.bonora.BonoraShot.metainfo.xml
+Copyright: 2026 BonoraAI
+License: CC0-1.0
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify it under
+ the terms of the GNU General Public License as published by the Free Software
+ Foundation, either version 3 of the License, or (at your option) any later
+ version.
+ .
+ On Debian systems, the full text of the GNU General Public License version 3
+ can be found in the file /usr/share/common-licenses/GPL-3.
+
+License: CC0-1.0
+ On Debian systems, the full text of the CC0 1.0 Universal license can be found
+ in the file /usr/share/common-licenses/CC0-1.0.
